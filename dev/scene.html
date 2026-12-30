@@ -46,7 +46,12 @@ const load = (src, n = 0) => new Promise((r) => { const s = document.createEleme
   host.querySelectorAll('[data-scene]').forEach((el) => { const sc = S[el.dataset.scene]; if (!sc) return; const st = {}; sc.init?.(el, st); sc.frame(p, t, el, st); });
   if (document.documentElement.classList.contains('fx-on')) applyFx(host, p);
   document.title = 'ready';
-})().catch((e) => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:red;position:fixed;top:0;z-index:99;background:#fff">${e.stack}</pre>`); });
+})().catch((e) => { // the error is shown as text, never as markup: its message can repeat the ?sel= value from the address
+  const pre = document.createElement('pre');
+  pre.style.cssText = 'color:red;position:fixed;top:0;z-index:99;background:#fff';
+  pre.textContent = e.stack;
+  document.body.append(pre);
+});
 </script>
 </body>
 </html>
