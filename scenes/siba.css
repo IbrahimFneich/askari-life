@@ -1,0 +1,34 @@
+/* وهي حوله (al-Kafi 1:513, al-Irshad 2:334–335): the words keep to a right-hand column over a soft dark scrim; on phones they sit
+   on top and the picture keeps the lower part. One breakpoint (820px), as in the canvas. Shape: salat.css. */
+.siba .stage { background: #0c0712; }
+.siba .sib-t { top: 8vh; max-width: min(100%, 33rem); }
+.siba .sib-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -26vh -6vw -20vh -12vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(12, 7, 18, .88), rgba(12, 7, 18, .56) 62%, rgba(12, 7, 18, 0));
+}
+.siba .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.siba .qt { font-size: clamp(1.5rem, 1.7vw + .6rem, 2.4rem); }
+.siba .kick { color: var(--green-hi); }
+.siba .src { background: rgba(12, 7, 18, .72); }
+.siba .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.sib-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+@media (max-width: 820px) {
+  .siba .sib-t { left: 0; right: 0; max-width: 100%; }
+  .siba .sib-t::before { inset: -8vh 0 -5vh; background: linear-gradient(to bottom, rgba(12, 7, 18, .93) 82%, rgba(12, 7, 18, 0)); }
+  .siba .cap { max-width: none; font-size: .98rem; line-height: 1.75; }
+  .siba .src { font-size: .64rem; margin-top: .4rem; }
+  .sib-gloss { max-width: none; font-size: .78rem; line-height: 1.75; }
+}
+html:not(.fx-on) .siba .sib-t::before { display: none; }
+:root:not(.fx-on) .siba .stage { padding-bottom: 90vh; }
+/* English */
+html.en .sib-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 820px) { /* English runs under each Arabic line: tighter lines, so the words stay above the picture */
+  html.en .siba .cap { line-height: 1.62; }
+  html.en .siba .cap > .en { max-width: none; line-height: 1.45; }
+  html.en .siba .src { font-size: .62rem; line-height: 1.5; margin-top: .4rem; }
+  html.en .sib-gloss > .en { font-size: .8em; line-height: 1.45; }
+}
+@media (max-width: 820px) {
+  html.en .siba .qt > .en { max-width: none; font-size: .44em; line-height: 1.42; margin-top: .6em; }
+}

@@ -1,0 +1,35 @@
+/* بغل المستعين (al-Kafi 1:507): the words stand on the iwan's dark wall, right of the arch; on phones they sit on top and the
+   court keeps the lower part. One breakpoint (820px), as in the canvas. Shape: salat.css. */
+.baghl .stage { background: #0b0812; }
+.baghl .bgl-t { top: 8vh; max-width: min(36vw, 33rem); }
+.baghl .bgl-t::before {
+  content: ""; position: absolute; z-index: -1; inset: -14vh -6vw -12vh -3vw; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(11, 8, 18, .88), rgba(11, 8, 18, .56) 62%, rgba(11, 8, 18, 0));
+}
+.baghl .cap { text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 22px rgba(0, 0, 0, .8); }
+.baghl .kick { color: var(--green-hi); }
+.baghl .src { background: rgba(11, 8, 18, .72); }
+.baghl .src.weak { border-style: dashed; color: var(--lamp); border-color: rgba(231, 166, 90, .55); }
+.bgl-gloss { margin: 0; max-width: 33rem; font: .88rem / 1.95 var(--f-ui); color: var(--fg); text-wrap: pretty; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.bgl-gloss b { color: var(--gold-hi); font-weight: 500; }
+.baghl .cap, .baghl .src, .bgl-gloss { max-width: min(29.5vw, 33rem); }
+.bgl-big .cap { font-size: 1.24em; }
+@media (max-width: 820px) {
+  .baghl .bgl-t { left: 0; right: 0; max-width: 100%; }
+  .baghl .bgl-t::before { inset: -8vh 0 -5vh; background: linear-gradient(to bottom, rgba(11, 8, 18, .93) 82%, rgba(11, 8, 18, 0)); }
+  .baghl .cap { max-width: none; font-size: .98rem; line-height: 1.75; }
+  .baghl .src { max-width: none; font-size: .64rem; margin-top: .4rem; }
+  .baghl .bgl-big .cap { font-size: 1.06rem; }
+  .bgl-gloss { max-width: none; font-size: .78rem; line-height: 1.75; }
+}
+html:not(.fx-on) .baghl .bgl-t::before { display: none; }
+:root:not(.fx-on) .baghl .stage { padding-bottom: 90vh; }
+/* English */
+html.en .bgl-gloss > .en { font-size: .88em; max-width: none; }
+@media (max-width: 820px) { /* English runs under each Arabic line: tighter lines, so the words stay above the picture */
+  html.en .baghl .cap { line-height: 1.62; }
+  html.en .baghl .cap > .en { max-width: none; line-height: 1.45; }
+  html.en .baghl .src { font-size: .6rem; line-height: 1.4; margin-top: .25rem; } /* clear of the words drawn above the arch */
+  html.en .baghl .kick > .en { margin-top: .1em; }
+  html.en .bgl-gloss > .en { font-size: .8em; line-height: 1.45; }
+}
